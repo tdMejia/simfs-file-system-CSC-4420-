@@ -1,0 +1,218 @@
+
+=====================================================================
+[1;33mBUILD CONFIG: Standard (MAXFILES=8, MAXBLOCKS=32, BLOCKSIZE=128)[0m
+=====================================================================
+Running: Compile with Standard ... [0;32mPASSED[0m
+
+--- 1) File Name Validation & createfile Basics ---
+Running: Create valid 10-char file ... [0;32mPASSED[0m
+Running: Create valid 9-char file ... [0;32mPASSED[0m
+Running: Create minimum 1-char file ... [0;32mPASSED[0m
+Running: Create exact 11-char max file ... [0;32mPASSED[0m
+Running: Reject 12-char file (off-by-one >11) ... [0;32mPASSED[0m
+Running: Reject long file (>11) ... [0;32mPASSED[0m
+Running: Reject empty string filename ... [0;32mPASSED[0m
+Running: Reject duplicate filename ... [0;32mPASSED[0m
+Running: Create case-sensitive distinct file ... [0;32mPASSED[0m
+Running: Create file with punctuation/digits ... [0;32mPASSED[0m
+
+--- 2) MAXFILES Limit & Directory Slot Reuse ---
+Running: Create 8th file (exact MAXFILES) ... [0;32mPASSED[0m
+Running: Create 9th file exceeding MAXFILES ... [0;32mPASSED[0m
+Running: Delete first fentry slot (fill1) ... [0;32mPASSED[0m
+Running: Delete middle fentry slot (fill4) ... [0;32mPASSED[0m
+Running: Delete last fentry slot (fill8) ... [0;32mPASSED[0m
+Running: Re-create previously deleted filename (fill1) ... [0;32mPASSED[0m
+Running: Reuse freed middle slot (newfile1) ... [0;32mPASSED[0m
+Running: Reuse freed last slot (newfile2) ... [0;32mPASSED[0m
+Running: Reject file after refilling all slots ... [0;32mPASSED[0m
+
+--- 3) Empty File & Zero-Length Operations ---
+Running: Zero-length read at offset 0 on empty file ... [0;32mPASSED[0m
+Running: Read 1 byte from empty file (fail) ... [0;32mPASSED[0m
+Running: Zero-length read at offset 1 on empty file (fail) ... [0;32mPASSED[0m
+Running: Zero-length write at offset 0 on empty file ... [0;32mPASSED[0m
+Running: Confirm empty file still size 0 after 0-len write ... [0;32mPASSED[0m
+Running: Zero-length write at offset 1 on empty file (fail) ... [0;32mPASSED[0m
+Running: Write initial data to nonempty ... [0;32mPASSED[0m
+Running: Zero-length write at start of nonempty ... [0;32mPASSED[0m
+Running: Zero-length write at EOF of nonempty ... [0;32mPASSED[0m
+Running: Zero-length read at start of nonempty ... [0;32mPASSED[0m
+Running: Verify nonempty unchanged after zero-len ops ... [0;32mPASSED[0m
+
+--- 4) Core Operations on: shortname1 ---
+Running: [shortname1] Write with offset > file size ... [0;32mPASSED[0m
+Running: [shortname1] Read with offset > file size ... [0;32mPASSED[0m
+Running: [shortname1] Valid write to file ... [0;32mPASSED[0m
+Running: [shortname1] Valid read from file ... [0;32mPASSED[0m
+Running: [shortname1] Overwrite middle of file ... [0;32mPASSED[0m
+Running: [shortname1] Verify overwritten file ... [0;32mPASSED[0m
+Running: [shortname1] Atomic write exceeding capacity ... [0;32mPASSED[0m
+
+--- 4) Core Operations on: shortname ---
+Running: [shortname] Write with offset > file size ... [0;32mPASSED[0m
+Running: [shortname] Read with offset > file size ... [0;32mPASSED[0m
+Running: [shortname] Valid write to file ... [0;32mPASSED[0m
+Running: [shortname] Valid read from file ... [0;32mPASSED[0m
+Running: [shortname] Overwrite middle of file ... [0;32mPASSED[0m
+Running: [shortname] Verify overwritten file ... [0;32mPASSED[0m
+Running: [shortname] Atomic write exceeding capacity ... [0;32mPASSED[0m
+
+--- 5) Partial Reads, Partial Overwrites & Appends ---
+Running: Write 10-byte baseline to ops ... [0;32mPASSED[0m
+Running: Read first single byte (0, 1) ... [0;32mPASSED[0m
+Running: Read last single byte (9, 1) ... [0;32mPASSED[0m
+Running: Read middle slice (3, 4) ... [0;32mPASSED[0m
+Running: Read extending past EOF (8, 5 -> fail) ... [0;32mPASSED[0m
+Running: Read starting at exact EOF (10, 1 -> fail) ... [0;32mPASSED[0m
+Running: Overwrite beginning without shrinking (0, 3) ... [0;32mPASSED[0m
+Running: Verify file size preserved after start overwrite ... [0;32mPASSED[0m
+Running: Append at exact EOF (10, 5) ... [0;32mPASSED[0m
+Running: Verify appended file (0, 15) ... [0;32mPASSED[0m
+Running: Combined overwrite + append past EOF (12, 6) ... [0;32mPASSED[0m
+Running: Verify combined overwrite + append (0, 18) ... [0;32mPASSED[0m
+
+--- 6) Block Boundary Precision Tests (BLOCKSIZE=128) ---
+Running: Write BLOCKSIZE-1 (127 bytes) ... [0;32mPASSED[0m
+Running: Read back 127 bytes ... [0;32mPASSED[0m
+Running: Append 1 byte to hit exact BLOCKSIZE (128) ... [0;32mPASSED[0m
+Running: Read exact 1st block (128 bytes) ... [0;32mPASSED[0m
+Running: Append 1 byte at exact boundary (128 -> block 2) ... [0;32mPASSED[0m
+Running: Read across block 1->2 boundary (126, 3) ... [0;32mPASSED[0m
+Running: Append 127 bytes to hit exact 2*BLOCKSIZE (256) ... [0;32mPASSED[0m
+Running: Read exact 2nd block (128, 128) ... [0;32mPASSED[0m
+Running: Append 1 byte at 256 (allocates block 3) ... [0;32mPASSED[0m
+Running: Read across block 2->3 boundary (254, 3) ... [0;32mPASSED[0m
+Running: Overwrite spanning blocks 1, 2, and 3 (120, 137) ... [0;32mPASSED[0m
+Running: Verify full 257-byte 3-block file ... [0;32mPASSED[0m
+
+--- 7) Invalid Arguments, Negative Offsets & Non-Existent Files ---
+Running: Delete non-existent file ... [0;32mPASSED[0m
+Running: Read non-existent file ... [0;32mPASSED[0m
+Running: Write non-existent file ... [0;32mPASSED[0m
+Running: Delete empty string filename (unused fentry trap) ... [0;32mPASSED[0m
+Running: Read empty string filename (unused fentry trap) ... [0;32mPASSED[0m
+Running: Write empty string filename (unused fentry trap) ... [0;32mPASSED[0m
+Running: Read with negative start offset (-1) ... [0;32mPASSED[0m
+Running: Read with negative length (-3) ... [0;32mPASSED[0m
+Running: Write with negative start offset (-1) ... [0;32mPASSED[0m
+Running: Write with negative length (-3) ... [0;32mPASSED[0m
+Running: Write leaving gap past EOF (start=6, size=5) ... [0;32mPASSED[0m
+Running: Verify validf intact after all failed ops ... [0;32mPASSED[0m
+
+--- 8) Deletion Edge Cases & Data Zeroing Security ---
+Running: Delete empty 0-byte file (firstblock == -1) ... [0;32mPASSED[0m
+Running: Double delete already-deleted file ... [0;32mPASSED[0m
+Running: Delete >11-char filename safely ... [0;32mPASSED[0m
+Running: Write secret sentinel to file ... [0;32mPASSED[0m
+Running: Delete secret file ... [0;32mPASSED[0m
+Running: Verify deleted data zeroed in raw FS image ... [0;32mPASSED[0m
+Running: Delete multi-block file (500 bytes) ... [0;32mPASSED[0m
+
+--- 9) Atomicity (All or Nothing) & Short Stdin ---
+Running: Atomic failure: write needs 2 new blocks, only 1 free ... [0;32mPASSED[0m
+Running: Verify target bytes untouched after atomic failure ... [0;32mPASSED[0m
+Running: Verify target size did not grow after atomic failure ... [0;32mPASSED[0m
+Running: Verify last free block was not leaked ... [0;32mPASSED[0m
+Running: Atomic failure on short stdin (5 bytes for len 20) ... [0;32mPASSED[0m
+Running: Verify target intact after short-stdin failure ... [0;32mPASSED[0m
+
+--- 10) Exact Full Disk Capacity & In-Place Overwrite When Full ---
+Running: Write exact full capacity (30 blocks = 3840 bytes) ... [0;32mPASSED[0m
+Running: Read back exact 3840-byte file ... [0;32mPASSED[0m
+Running: Reject 1-byte append when disk is 100% full ... [0;32mPASSED[0m
+Running: In-place overwrite across blocks when 0 blocks free ... [0;32mPASSED[0m
+Running: Verify in-place overwritten region (118, 204) ... [0;32mPASSED[0m
+Running: Delete maxfile to free all 30 blocks ... [0;32mPASSED[0m
+Running: Re-allocate all 30 blocks into new file ... [0;32mPASSED[0m
+
+--- 11A) Fragmentation & Block Reuse Test ---
+Running: Write chunk A (1500B -> 12 blocks) ... [0;32mPASSED[0m
+Running: Write chunk B (2000B -> 16 blocks) ... [0;32mPASSED[0m
+Running: Write chunk C (250B -> 2 blocks, disk full) ... [0;32mPASSED[0m
+Running: Verify disk is full (Atomic failure on D) ... [0;32mPASSED[0m
+Running: Delete middle file (B) to create hole ... [0;32mPASSED[0m
+Running: Write to D (Reusing B's freed blocks) ... [0;32mPASSED[0m
+Running: Verify data in reused blocks (fileD) ... [0;32mPASSED[0m
+
+--- 11B) Swiss-Cheese Multi-Hole Stitching ---
+Running: Write 1920B spanning 3 non-contiguous holes ... [0;32mPASSED[0m
+Running: Verify stitched 1920B file readback ... [0;32mPASSED[0m
+Running: Verify surviving file f2 uncorrupted ... [0;32mPASSED[0m
+Running: Verify surviving file f4 uncorrupted ... [0;32mPASSED[0m
+Running: Verify surviving file f6 uncorrupted ... [0;32mPASSED[0m
+Running: Overwrite across stitched hole boundary (635, 10) ... [0;32mPASSED[0m
+Running: Verify cross-hole boundary read (633, 14) ... [0;32mPASSED[0m
+
+--- 11C) Interleaved Non-Contiguous Appends ---
+Running: Read full interleaved file ia (384B) ... [0;32mPASSED[0m
+Running: Read full interleaved file ib (384B) ... [0;32mPASSED[0m
+Running: Read full interleaved file ic (384B) ... [0;32mPASSED[0m
+Running: Delete interleaved middle file ib ... [0;32mPASSED[0m
+Running: Read cross-block slice of ia after ib deleted ... [0;32mPASSED[0m
+
+--- 12) Special Characters, Binary/NULL I/O, printfs & CLI ---
+Running: Write special characters & tabs ... [0;32mPASSED[0m
+Running: Read back special characters & tabs ... [0;32mPASSED[0m
+Running: Write embedded newlines ... [0;32mPASSED[0m
+Running: Read back embedded newlines ... [0;32mPASSED[0m
+Running: Write & read binary data with embedded NULL bytes ... [0;32mPASSED[0m
+Running: Run printfs on populated FS ... ./test_simfs_final.sh: line 101: warning: command substitution: ignored null byte in input
+[0;32mPASSED[0m
+Running: Re-run initfs to overwrite existing FS ... [0;32mPASSED[0m
+Running: Confirm old file wiped after initfs overwrite ... [0;32mPASSED[0m
+Running: Fail cleanly on non-existent FS image file ... [0;32mPASSED[0m
+Running: Fail cleanly on unknown/invalid command ... [0;32mPASSED[0m
+
+=====================================================================
+[1;33mBUILD CONFIG: Spec Diagram (4/6/128) (MAXFILES=4, MAXBLOCKS=6, BLOCKSIZE=128)[0m
+=====================================================================
+Running: Compile with Spec Diagram (4/6/128) ... [0;32mPASSED[0m
+Running: [4/6/128] Create 4th file (exact MAXFILES=4) ... [0;32mPASSED[0m
+Running: [4/6/128] Reject 5th file (>MAXFILES=4) ... [0;32mPASSED[0m
+Running: [4/6/128] Write all 5 data blocks (640B) ... [0;32mPASSED[0m
+Running: [4/6/128] Read back 640B (verifies 40B metadata padding) ... [0;32mPASSED[0m
+Running: [4/6/128] Reject 1B write when all 5 data blocks full ... [0;32mPASSED[0m
+Running: [4/6/128] In-place overwrite across boundary while full ... [0;32mPASSED[0m
+Running: [4/6/128] Verify boundary overwrite slice (123, 14) ... [0;32mPASSED[0m
+Running: [4/6/128] Delete s1 to free all 5 data blocks ... [0;32mPASSED[0m
+Running: [4/6/128] Write 640B into s2 reusing freed blocks ... [0;32mPASSED[0m
+Running: [4/6/128] Read back 640B from s2 ... [0;32mPASSED[0m
+
+=====================================================================
+[1;33mBUILD CONFIG: Small Block (6/20/64) (MAXFILES=6, MAXBLOCKS=20, BLOCKSIZE=64)[0m
+=====================================================================
+Running: Compile with Small Block (6/20/64) ... [0;32mPASSED[0m
+Running: [6/20/64] Create 6th file (exact MAXFILES=6) ... [0;32mPASSED[0m
+Running: [6/20/64] Reject 7th file (>MAXFILES=6) ... [0;32mPASSED[0m
+Running: [6/20/64] Write BLOCKSIZE-1 (63 bytes) ... [0;32mPASSED[0m
+Running: [6/20/64] Append 1B to hit exact BLOCKSIZE (64) ... [0;32mPASSED[0m
+Running: [6/20/64] Append 1B into 2nd block (65) ... [0;32mPASSED[0m
+Running: [6/20/64] Read across 64B boundary (62, 3) ... [0;32mPASSED[0m
+Running: [6/20/64] Append 127B to reach exact 3 blocks (192B) ... [0;32mPASSED[0m
+Running: [6/20/64] Overwrite spanning 3 blocks of 64B (60, 72) ... [0;32mPASSED[0m
+Running: [6/20/64] Verify 192B 3-block file ... [0;32mPASSED[0m
+Running: [6/20/64] Fill remaining 14 blocks (896B -> 17 total) ... [0;32mPASSED[0m
+Running: [6/20/64] Reject 1B write when all 17 data blocks full ... [0;32mPASSED[0m
+Running: [6/20/64] Verify 896B readback from c2 ... [0;32mPASSED[0m
+Running: [6/20/64] Delete c1 to free 3 blocks ... [0;32mPASSED[0m
+Running: [6/20/64] Write 192B into c3 reusing 3 freed blocks ... [0;32mPASSED[0m
+Running: [6/20/64] Read back 192B from c3 ... [0;32mPASSED[0m
+
+=====================================================================
+[1;33mBUILD CONFIG: Large Scale (16/64/256) (MAXFILES=16, MAXBLOCKS=64, BLOCKSIZE=256)[0m
+=====================================================================
+Running: Compile with Large Scale (16/64/256) ... [0;32mPASSED[0m
+Running: [16/64/256] Create 16th file (exact MAXFILES=16) ... [0;32mPASSED[0m
+Running: [16/64/256] Reject 17th file (>MAXFILES=16) ... [0;32mPASSED[0m
+Running: [16/64/256] Write 300B (>256B block, 2 blocks) ... [0;32mPASSED[0m
+Running: [16/64/256] Read across 256B boundary (250, 12) ... [0;32mPASSED[0m
+Running: [16/64/256] Write 10000B (40 blocks, exceeds default 32) ... [0;32mPASSED[0m
+Running: [16/64/256] Read back full 10000B file ... [0;32mPASSED[0m
+Running: [16/64/256] Fill exact remaining 20 blocks (5120B) ... [0;32mPASSED[0m
+Running: [16/64/256] Reject 1B write when all 62 data blocks full ... [0;32mPASSED[0m
+Running: [16/64/256] Read back 5120B from lg3 ... [0;32mPASSED[0m
+
+=====================================================================
+Testing complete. 167 / 167 tests passed.
+=====================================================================
